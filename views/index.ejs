@@ -16,7 +16,9 @@
       <article>
         <h2><a href="/post/<%= post.id %>"><%= post.title %></a></h2>
         <small><%= post.date %></small>
+        <% if (post.file !== "nothing"){ %>
         <img src=<%= "/uploads/" + post.file %> />
+        <% } %>
         <p><%= post.content.substring(0, 150) %>...</p>
       </article>
     <% }) %>

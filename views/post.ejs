@@ -14,6 +14,9 @@
     <article>
       <h1><%= post.title %></h1>
       <small><%= post.date %></small>
+      <% if (post.file !== "nothing"){ %>
+        <img src=<%= "/uploads/" + post.file %> />
+        <% } %>
       <!-- white-space: pre-wrap in CSS preserves line breaks -->
       <div class="content"><%= post.content %></div>
     </article>

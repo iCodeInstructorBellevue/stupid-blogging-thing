@@ -22,7 +22,7 @@ const getPosts = () => {
     return JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
   } catch (err) {
     if (err.code === 'ENOENT') {
-      fs.writeFileSync(DATA_FILE, "", 'utf8');
+      fs.writeFileSync(DATA_FILE, "[]", 'utf8');
       return [];
     }
     throw err; // Re-throw unexpected errors (e.g., permission denied)
