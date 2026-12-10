@@ -1,8 +1,10 @@
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
+const multer = require('multer');
 
 const app = express();
+const upload = multer({ dest: 'uploads/' });
 const PORT = process.env.PORT || 2999;
 const DATA_FILE = path.join(__dirname, 'posts.json');
 
@@ -36,8 +38,10 @@ app.get('/new', (req, res) => {
 });
 
 // 4. Create Post Handler
-app.post('/new', (req, res) => {
-  const { title, content } = req.body;
+app.post('/new', upload.single("the_file"), (req, res) => {
+  if(!req.file) console.log("no file")
+
+  const { title, content} = req.body;
 
   const posts = getPosts();
   const newPost = {
