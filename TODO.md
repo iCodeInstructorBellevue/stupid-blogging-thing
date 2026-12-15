@@ -1,2 +1,3 @@
+ - finish login system
+ - add an edit button
  - Make ids not collidable
- - 
