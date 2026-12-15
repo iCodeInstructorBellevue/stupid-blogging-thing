@@ -42,10 +42,12 @@ app.post('/new', upload.single("the_file"), (req, res) => {
   if(!req.file) console.log("no file")
 
   const { title, content} = req.body;
+  const ip = req.ip
 
   const posts = getPosts();
   const newPost = {
     id: Date.now().toString(),
+    ip: ip,
     title,
     date: new Date().toISOString().split('T')[0],
     content
