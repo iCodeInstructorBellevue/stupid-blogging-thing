@@ -14,20 +14,9 @@ const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'secret123';
 app.set('view engine', 'ejs');
 app.use(express.static('public'));
 app.use(express.urlencoded({ extended: true }));
-app.use("/uploads", express.static(path.join(__dirname, "uploads")))
 
 // Helper functions to read/write JSON
-const getPosts = () => {
-  try {
-    return JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
-  } catch (err) {
-    if (err.code === 'ENOENT') {
-      fs.writeFileSync(DATA_FILE, "[]", 'utf8');
-      return [];
-    }
-    throw err; // Re-throw unexpected errors (e.g., permission denied)
-  }
-}
+const getPosts = () => JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
 const savePosts = (posts) => fs.writeFileSync(DATA_FILE, JSON.stringify(posts, null, 2));
 
 // 1. Homepage - List all posts
@@ -59,8 +48,7 @@ app.post('/new', upload.single("the_file"), (req, res) => {
     id: Date.now().toString(),
     title,
     date: new Date().toISOString().split('T')[0],
-    content,
-    file: req.file?.filename ?? "nothing"
+    content
   };
 
   posts.push(newPost);
