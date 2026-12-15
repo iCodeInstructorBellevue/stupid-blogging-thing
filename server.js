@@ -7,6 +7,7 @@ const app = express();
 const upload = multer({ dest: 'uploads/' });
 const PORT = process.env.PORT || 2999;
 const DATA_FILE = path.join(__dirname, 'posts.json');
+const USER_FILE = path.join(__dirname, 'users.json');
 
 // Change this or set an environment variable in production
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'secret123';
@@ -18,6 +19,8 @@ app.use(express.urlencoded({ extended: true }));
 // Helper functions to read/write JSON
 const getPosts = () => JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
 const savePosts = (posts) => fs.writeFileSync(DATA_FILE, JSON.stringify(posts, null, 2));
+const getUsers = () => JSON.parse(fs.readFileSync(USER_FILE, 'utf8'));
+const saveUsers = (posts) => fs.writeFileSync(USER_FILE, JSON.stringify(posts, null, 2));
 
 // 1. Homepage - List all posts
 app.get('/', (req, res) => {
@@ -57,5 +60,11 @@ app.post('/new', upload.single("the_file"), (req, res) => {
   savePosts(posts);
   res.redirect('/');
 });
+
+app.post('/login', (req, res) => {
+  const ip = req.ip
+  const user = getUsers()
+  
+})
 
 app.listen(PORT, "0.0.0.0", () => console.log(`Blog running at http://localhost:${PORT}`));
