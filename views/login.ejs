@@ -14,8 +14,8 @@
     <h1>Login</h1>
     <% if (error) { %><p class="error"><%= error %></p><% } %>
     <form action="/login" method="POST" id="loginform" enctype="multipart/form-data">
-      <input type="text" name="username" placeholder="Username" required>
-      <input type="text" name="password" placeholder="Password" required>
+      <input type="text" name="username" placeholder="Username" id="username" required>
+      <input type="text" name="password" placeholder="Password" id="password" required>
       <button type="submit">Submit</button>
     </form>
     <script>
@@ -27,6 +27,7 @@
             })
             if (res.status === 200){
                 alert("YEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA")
+                document.cookie = "username="+ document.getElementById ("username").value+"; path=/"
             } else if(res.status === 400){
                 alert("fuh no")
             }
