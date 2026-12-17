@@ -13,11 +13,25 @@
   <main>
     <h1>Login</h1>
     <% if (error) { %><p class="error"><%= error %></p><% } %>
-    <form action="/login" method="POST" enctype="multipart/form-data">
+    <form action="/login" method="POST" id="loginform" enctype="multipart/form-data">
       <input type="text" name="username" placeholder="Username" required>
       <input type="text" name="password" placeholder="Password" required>
       <button type="submit">Submit</button>
     </form>
+    <script>
+        document.getElementById("loginform").addEventListener("submit", async function (event) {
+            event.preventDefault()
+            const res= await fetch(event.target.action, {
+                method: event.target.method, 
+                body: new URLSearchParams(new FormData(event.target))
+            })
+            if (res.status === 200){
+                alert("YEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA")
+            } else if(res.status === 400){
+                alert("fuh no")
+            }
+        })
+    </script>
   </main>
 </body>
 </html>

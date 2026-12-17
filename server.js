@@ -40,6 +40,14 @@ app.get('/new', (req, res) => {
   res.render('new', { error: null });
 });
 
+
+app.get('/login', (req, res) => {
+  res.render('login', {
+    error: null
+  })
+})
+
+
 // 4. Create Post Handler
 app.post('/new', upload.single("the_file"), (req, res) => {
   if(!req.file) console.log("no file")
@@ -67,11 +75,11 @@ app.post('/login', (req, res) => {
   const {username, password} = req.body
   for (const curuser of users) {
     if (curuser.username === username && curuser.password === password){
-      return res.status (200)
+      return res.sendStatus(200)
   
     }
   }
-  return res.status (400)
+  return res.sendStatus (400)
 })
 
 app.listen(PORT, "0.0.0.0", () => console.log(`Blog running at http://localhost:${PORT}`));
