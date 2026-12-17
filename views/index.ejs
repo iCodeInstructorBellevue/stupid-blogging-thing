@@ -16,7 +16,7 @@
   </header>
   <main>
     <% posts.forEach(post => { %>
-      <article>
+      <article class="post">
         <h2><a href="/post/<%= post.id %>"><%= post.title %></a></h2>
         <small><%= post.date %></small>
         <% if (post.file !== "nothing"){ %>
@@ -25,6 +25,24 @@
         <p><%- post.content %></p>
       </article>
     <% }) %>
+    <script>
+      function getCookie(name) {
+  const escapedName = name.replace(/([.$?*|{}()[\]\\/+^])/g, '\\$1');
+  const match = document.cookie.match(new RegExp(`(?:^|; )${escapedName}=([^;]*)`));
+  return match ? decodeURIComponent(match[1]) : undefined;
+}
+    const username=getCookie("username")
+    if(username==="admin"){
+      const posts = document.querySelectorAll(".post")
+      for(const curpost of posts)
+    {
+      const deletebutton = document.createElement("button")
+      deletebutton.textContent = "delete"
+      curpost.appendChild(deletebutton)
+    }
+    }
+
+    </script>
   </main>
 </body>
 </html>
