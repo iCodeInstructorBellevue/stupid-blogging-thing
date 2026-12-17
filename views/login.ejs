@@ -3,21 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>New Post</title>
+  <title>Login</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <header>
-    <a href="/">← Cancel</a>
+    <a href="/">← Back</a>
   </header>
   <main>
-    <h1>Write a New Post</h1>
+    <h1>Login</h1>
     <% if (error) { %><p class="error"><%= error %></p><% } %>
-    <form action="/new" method="POST" enctype="multipart/form-data">
-      <input type="text" name="title" placeholder="Post Title" required>
-      <textarea name="content" rows="10" placeholder="Write your post here..." required></textarea>
-      <input type="file" name="the_file" />
-      <button type="submit">Publish</button>
+    <form action="/login" method="POST" enctype="multipart/form-data">
+      <input type="text" name="username" placeholder="Username" required>
+      <input type="text" name="password" placeholder="Password" required>
+      <button type="submit">Submit</button>
     </form>
   </main>
 </body>
