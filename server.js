@@ -63,8 +63,15 @@ app.post('/new', upload.single("the_file"), (req, res) => {
 
 app.post('/login', (req, res) => {
   const ip = req.ip
-  const user = getUsers()
+  const users = getUsers()
+  const {username, password} = req.body
+  for (const curuser of users) {
+    if (curuser.username === username && curuser.password === password){
+      return res.status (200)
   
+    }
+  }
+  return res.status (400)
 })
 
 app.listen(PORT, "0.0.0.0", () => console.log(`Blog running at http://localhost:${PORT}`));
